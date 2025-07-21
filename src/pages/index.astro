@@ -1,11 +1,39 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from '@layouts/Layout.astro'
+import { getSortedPosts, url } from '@utils'
+import { getCollection } from 'astro:content'
+import PostPreview from '@components/PostPreview.astro'
+import Pagination from '@components/Pagination.astro'
+import BlockHeader from '@components/BlockHeader.astro'
+import HomeBanner from '@components/HomeBanner.astro'
+import siteConfig from '../site.config'
+import { getImage } from 'astro:assets'
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const homeContent = await getCollection('home')
+const homeEntry = homeContent.length > 0 ? homeContent[0] : undefined
+const avatarImage = homeEntry?.data.avatarImage
+  ? await getImage(homeEntry?.data.avatarImage)
+  : undefined
+const posts = (await getSortedPosts()).slice(0, siteConfig.pageSize)
 ---
 
 <Layout>
-	<Welcome />
+  {
+    homeEntry && (
+      <HomeBanner
+        textHtml={homeEntry.rendered?.html}
+        avatarImage={avatarImage}
+        githubCalendar={homeEntry.data.githubCalendar}
+      />
+    )
+  }
+  <BlockHeader>Latest Posts</BlockHeader>
+  {posts.map((post) => <PostPreview post={post} />)}
+  <Pagination nextLink={url('posts')} nextText="Archive" />
 </Layout>
+
+<style is:global>
+  a.heading-anchor {
+    display: none !important;
+  }
+</style>
