@@ -38,7 +38,7 @@ let darkTheme = siteConfig.themes.include[1]
       sunMoonIcon?.classList.remove('hidden')
     }
   }
-  let currentTheme = localStorage.getItem('data-theme') || 'auto'
+  let currentTheme = localStorage.getItem('data-theme') || darkThemeId
   updateIcons(currentTheme)
   themeButton?.addEventListener('click', () => {
     // Toggle between light, dark, and auto themes
@@ -48,8 +48,6 @@ let darkTheme = siteConfig.themes.include[1]
     if (currentTheme === lightThemeId) {
       newTheme = darkThemeId
     } else if (currentTheme === darkThemeId) {
-      newTheme = 'auto'
-    } else {
       newTheme = lightThemeId
     }
     if (newTheme) {
