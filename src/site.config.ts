@@ -18,10 +18,14 @@ const config: SiteConfig = {
   pageSize: 5,
   // The navigation links to display in the header.
    navLinks: [
-    //{
-    //  name: 'Home',
-    //  url: '/',
-    //},
+    {
+      name: 'Home',
+      url: '/',
+    },
+    {
+      name: 'Projects',
+      url: '/projects',
+    }
   ],
   // The theming configuration for the site.
   themes: {
@@ -104,7 +108,7 @@ const config: SiteConfig = {
   // Social links to display in the footer.
   socialLinks: {
     github: 'https://github.com/psaccomani15/',
-    email: 'psaccomani15@gmail.com',
+    email: 'psaccomani@dcc.ufmg.br',
     linkedin: 'https://www.linkedin.com/in/pedro-saccomani-138321263/',
     bluesky: 'https://bsky.app/profile/patinnn.bsky.social',
     twitter: 'https://x.com/saccomoney',
