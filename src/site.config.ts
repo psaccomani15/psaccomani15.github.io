@@ -18,14 +18,14 @@ const config: SiteConfig = {
   pageSize: 5,
   // The navigation links to display in the header.
    navLinks: [
-    {
-      name: 'Home',
-      url: '/',
-    },
-    {
-      name: 'Projects',
-      url: '/projects',
-    }
+//    {
+//      name: 'Home',
+//      url: '/',
+//    },
+//    {
+//      name: 'Projects',
+//      url: '/projects',
+//    }
   ],
   // The theming configuration for the site.
   themes: {
