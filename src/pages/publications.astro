@@ -1,0 +1,65 @@
+---
+import Layout from '@layouts/Layout.astro'
+import BlockHeader from '@components/BlockHeader.astro'
+
+// Add your publications here. Put the PDF in `public/papers/` and reference it
+// as `/papers/<filename>.pdf`. Optional fields: doi, slides, code.
+const publications = [
+  {
+    title: 'Proof Production for Satisfiability Modulo Finite Fields with Proof Checking in Pacheck and Lean',
+    authors: 'Pedro Saccomani, Abdalrhman Mohamed, Elizaveta Pertseva, Daniela Kaufmann, Cesare Tinelli, Clark Barrett, Haniel Barbosa',
+    venue: 'FMCAD 2026',
+    year: 2026,
+    pdf: '/papers/saccomani2026-smt-finite-fields.pdf',
+    // doi: 'https://doi.org/...',
+  },
+]
+---
+
+<Layout title="Publications">
+  <BlockHeader>Publications</BlockHeader>
+  {
+    publications.length > 0 ? (
+      <ul class="flex flex-col gap-4 mt-4">
+        {publications.map((pub) => (
+          <li class="border border-accent/20 rounded p-4">
+            <a
+              href={pub.pdf}
+              target="_blank"
+              rel="noreferrer noopener"
+              class="text-accent font-semibold text-lg hover:underline"
+            >
+              {pub.title}
+            </a>
+            <p class="mt-1">{pub.authors}</p>
+            <p class="mt-1 text-foreground/60">
+              {pub.venue}, {pub.year}
+            </p>
+            <p class="mt-2 flex gap-4">
+              <a
+                href={pub.pdf}
+                target="_blank"
+                rel="noreferrer noopener"
+                class="text-accent hover:underline"
+              >
+                [pdf]
+              </a>
+              {pub.doi && (
+                <a
+                  href={pub.doi}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  class="text-accent hover:underline"
+                >
+                  [doi]
+                </a>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="mt-4 text-foreground/60">Coming soon.</p>
+    )
+  }
+</Layout>
