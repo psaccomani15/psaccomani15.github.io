@@ -2,8 +2,10 @@
 import Layout from '@layouts/Layout.astro'
 import BlockHeader from '@components/BlockHeader.astro'
 
-// Add your publications here. Put the PDF in `public/papers/` and reference it
-// as `/papers/<filename>.pdf`. Optional fields: doi, slides, code.
+// Add your publications here. All of `pdf`, `slides`, and `doi` are optional —
+// each one shown as a button when present. Put PDFs in `public/papers/`
+// (referenced as `/papers/<filename>.pdf`) and slides in `public/slides/`
+// (referenced as `/slides/<filename>.pdf`).
 const publications = [
   {
     title: 'Proof Production for Satisfiability Modulo Finite Fields with Proof Checking in Pacheck and Lean',
@@ -11,7 +13,15 @@ const publications = [
     venue: 'FMCAD 2026',
     year: 2026,
     pdf: '/papers/saccomani2026-smt-finite-fields.pdf',
+    // slides: '/slides/saccomani2026-smt-finite-fields-slides.pdf',
     // doi: 'https://doi.org/...',
+  },
+  {
+    title: 'Pseudo-Boolean Blasting for the SMT Theory of Bit-Vectors',
+    authors: 'Pedro Saccomani, Haniel Barbosa',
+    venue: 'Whoops\'26 (workshop)',
+    year: 2026,
+    slides: '/slides/talkwhoops.pdf',
   },
 ]
 ---
@@ -23,27 +33,32 @@ const publications = [
       <ul class="flex flex-col gap-4 mt-4">
         {publications.map((pub) => (
           <li class="border border-accent/20 rounded p-4">
-            <a
-              href={pub.pdf}
-              target="_blank"
-              rel="noreferrer noopener"
-              class="text-accent font-semibold text-lg hover:underline"
-            >
-              {pub.title}
-            </a>
+            <p class="text-accent font-semibold text-lg">{pub.title}</p>
             <p class="mt-1">{pub.authors}</p>
             <p class="mt-1 text-foreground/60">
               {pub.venue}, {pub.year}
             </p>
             <p class="mt-2 flex gap-4">
-              <a
-                href={pub.pdf}
-                target="_blank"
-                rel="noreferrer noopener"
-                class="text-accent hover:underline"
-              >
-                [pdf]
-              </a>
+              {pub.pdf && (
+                <a
+                  href={pub.pdf}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  class="text-accent hover:underline"
+                >
+                  [pdf]
+                </a>
+              )}
+              {pub.slides && (
+                <a
+                  href={pub.slides}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  class="text-accent hover:underline"
+                >
+                  [slides]
+                </a>
+              )}
               {pub.doi && (
                 <a
                   href={pub.doi}
