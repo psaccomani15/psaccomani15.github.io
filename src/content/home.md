@@ -13,6 +13,7 @@ certificates of Satisfiability Modulo Theories (SMT) procedures based on
 computer algebra. I am also on computer computer algebra techniques for the SMT
 theory of bit-vectors.
 
-Specifically, I am working proof production and verified checking for the SMT
-theory of finite fields. I am also working on proof generation for the theory
-of non-linear real arithmetic.
+I recently worked on proof production and verified checking for the SMT theory
+of finite fields. Currently, I am exploring proof generation for the theory of
+non-linear real arithmetic and alternatives to bit-blasting to handle bit-vector
+arithmetic.
