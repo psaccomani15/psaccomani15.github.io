@@ -8,10 +8,8 @@ Minas Gerais, working under the supervision of
 [Haniel Barbosa](https://hanielbarbosa.com/).
 
 My general research interest is the interplay of symbolic computation and
-satisfiability checking. Currently, I am working on the production of proof
-certificates for Satisfiability Modulo Theories (SMT) procedures based on
-computer algebra. I am also interested in computer algebra techniques for the
-SMT theory of bit-vectors.
+satisfiability checking. I am also interested in computer algebra techniques for
+the SMT theory of bit-vectors.
 
 I recently worked on proof production and verified checking for the SMT theory
 of finite fields. Currently, I am exploring proof generation for the theory of
