@@ -1,7 +1,7 @@
 ---
 avatarImage:
-    src: "./my_pic.jpg"
-    alt: "A picture of myself, using headphones"
+    src: "./euuu2.jpg"
+    alt: "A picture of myself"
 ---
 Hi! I am Pedro Saccomani, a second year PhD student at Universidade Federal de
 Minas Gerais, working under [Haniel Barbosa](https://hanielbarbosa.com/)
