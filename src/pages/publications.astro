@@ -6,7 +6,7 @@ import BlockHeader from '@components/BlockHeader.astro'
 // each one shown as a button when present. Put PDFs in `public/papers/`
 // (referenced as `/papers/<filename>.pdf`) and slides in `public/slides/`
 // (referenced as `/slides/<filename>.pdf`).
-const publications = [
+const publications: Entry[] = [
   {
     title: 'Proof Production for Satisfiability Modulo Finite Fields with Proof Checking in Pacheck and Lean',
     authors: 'Pedro Saccomani, Abdalrhman Mohamed, Elizaveta Pertseva, Daniela Kaufmann, Cesare Tinelli, Clark Barrett, Haniel Barbosa',
@@ -16,14 +16,46 @@ const publications = [
     // slides: '/slides/saccomani2026-smt-finite-fields-slides.pdf',
     // doi: 'https://doi.org/...',
   },
+]
+
+// Talks are grouped into sections; a section with an empty `heading` is
+// rendered without a sub-header.
+const talkSections = [
   {
-    title: 'Pseudo-Boolean Blasting for the SMT Theory of Bit-Vectors',
-    authors: 'Pedro Saccomani, Haniel Barbosa',
-    venue: 'Whoops\'26 (workshop)',
-    year: 2026,
-    slides: '/slides/talkwhoops.pdf',
+    heading: '',
+    talks: [
+      {
+        title: 'Pseudo-Boolean Blasting for the SMT Theory of Bit-Vectors',
+        authors: 'Pedro Saccomani, Haniel Barbosa',
+        venue: 'Whoops\'26 (workshop)',
+        year: 2026,
+        slides: '/slides/talkwhoops.pdf',
+      },
+    ],
+  },
+  {
+    heading: 'Smite Seminars',
+    talks: [
+      {
+        title: 'Non Bit-blasting Bit-vector Solving',
+        authors: 'Pedro Saccomani, Vinícius dos Santos Daher Magri',
+        venue: 'Smite Seminar, UFMG',
+        year: 2026,
+        slides: '/slides/smite-seminar-non-bitblasting-bv.pdf',
+      },
+    ],
   },
 ]
+
+type Entry = {
+  title: string
+  authors: string
+  venue: string
+  year: number
+  pdf?: string
+  slides?: string
+  doi?: string
+}
 ---
 
 <Layout title="Publications">
@@ -76,5 +108,61 @@ const publications = [
     ) : (
       <p class="mt-4 text-foreground/60">Coming soon.</p>
     )
+  }
+
+  <div class="mt-10">
+    <BlockHeader>Talks</BlockHeader>
+  </div>
+  {
+    talkSections.map((section) => (
+      <section class="mt-4">
+        {section.heading && (
+          <h2 class="text-accent font-semibold text-xl mt-6">{section.heading}</h2>
+        )}
+        <ul class="flex flex-col gap-4 mt-4">
+          {section.talks.map((talk: Entry) => (
+            <li class="border border-accent/20 rounded p-4">
+              <p class="text-accent font-semibold text-lg">{talk.title}</p>
+              <p class="mt-1">{talk.authors}</p>
+              <p class="mt-1 text-foreground/60">
+                {talk.venue}, {talk.year}
+              </p>
+              <p class="mt-2 flex gap-4">
+                {talk.pdf && (
+                  <a
+                    href={talk.pdf}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    class="text-accent hover:underline"
+                  >
+                    [pdf]
+                  </a>
+                )}
+                {talk.slides && (
+                  <a
+                    href={talk.slides}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    class="text-accent hover:underline"
+                  >
+                    [slides]
+                  </a>
+                )}
+                {talk.doi && (
+                  <a
+                    href={talk.doi}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    class="text-accent hover:underline"
+                  >
+                    [doi]
+                  </a>
+                )}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
   }
 </Layout>
