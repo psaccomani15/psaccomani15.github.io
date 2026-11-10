@@ -4,8 +4,8 @@ avatarImage:
     alt: "A picture of me"
 ---
 Hi! I am Pedro Saccomani, a second-year PhD student at Universidade Federal de
-Minas Gerais, working under the supervision of
-[Haniel Barbosa](https://hanielbarbosa.com/).
+Minas Gerais, working in the [SMITE group](https://ufmg-smite.github.io/), under
+the supervision of [Haniel Barbosa](https://hanielbarbosa.com/).
 
 My general research interest is the interplay of symbolic computation and
 satisfiability checking. I am also interested in computer algebra techniques for
