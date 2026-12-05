@@ -2,11 +2,18 @@
 import Layout from '@layouts/Layout.astro'
 import BlockHeader from '@components/BlockHeader.astro'
 
-// Add your publications here. All of `pdf`, `slides`, and `doi` are optional —
+// Add your publications here. All of `pdf`, `slides`, `doi`, and `arxiv` are optional —
 // each one shown as a button when present. Put PDFs in `public/papers/`
 // (referenced as `/papers/<filename>.pdf`) and slides in `public/slides/`
 // (referenced as `/slides/<filename>.pdf`).
 const publications: Entry[] = [
+  {
+    title: 'Composing SAT and Algebraic Certificates in Lean for End-to-End Circuit Verification',
+    authors: 'Daniela Kaufmann, Pedro Saccomani',
+    venue: 'arXiv preprint',
+    year: 2026,
+    arxiv: 'https://arxiv.org/abs/2611.37210',
+  },
   {
     title: 'Proof Production for Satisfiability Modulo Finite Fields with Proof Checking in Pacheck and Lean',
     authors: 'Pedro Saccomani, Abdalrhman Mohamed, Elizaveta Pertseva, Daniela Kaufmann, Cesare Tinelli, Clark Barrett, Haniel Barbosa',
@@ -62,6 +69,7 @@ type Entry = {
   pdf?: string
   slides?: string
   doi?: string
+  arxiv?: string
 }
 ---
 
@@ -106,6 +114,16 @@ type Entry = {
                   class="text-accent hover:underline"
                 >
                   [doi]
+                </a>
+              )}
+              {pub.arxiv && (
+                <a
+                  href={pub.arxiv}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  class="text-accent hover:underline"
+                >
+                  [arXiv]
                 </a>
               )}
             </p>
