@@ -1,6 +1,6 @@
 ---
 avatarImage:
-    src: "./euuu2.jpg"
+    src: "./profile.jpg"
     alt: "A picture of me"
 ---
 Hi! I am Pedro Saccomani, a second-year PhD student at Universidade Federal de
