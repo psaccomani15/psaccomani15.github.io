@@ -112,7 +112,7 @@ const config: SiteConfig = {
   // Social links to display in the footer.
   socialLinks: {
     github: 'https://github.com/psaccomani15/',
-    email: 'psaccomani@dcc.ufmg.br',
+    email: 'pedro.saccomani@dcc.ufmg.br',
     linkedin: 'https://www.linkedin.com/in/pedro-saccomani-138321263/',
     bluesky: 'https://bsky.app/profile/patinnn.bsky.social',
     twitter: 'https://x.com/saccomoney',
